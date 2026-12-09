@@ -1,34 +1,96 @@
-# Saveetha AutoBook — Android starter project (v0.1.0)
+# Saveetha AutoBook
 
-This is an Android Studio Java project for the Saveetha event-booking assistant concept.
+An Android application that automates scheduled event bookings on the Saveetha event booking portal.
 
-## Included
-- WebView entry point to the official Saveetha event booking page.
-- Persistent local queue for multiple event booking opening times.
-- Exact-alarm scheduling where Android permits it, with fallback reminders.
-- Re-scheduling after device reboot.
-- Default waitlist purpose `.`.
-- Floating AutoBook button in the WebView screen (UI placeholder).
+Saveetha AutoBook helps students schedule multiple event bookings in advance and automatically handles the booking process when the scheduled opening time arrives.
 
-## Important limitation
-This is **not yet an automatic booking APK**. The alarm currently raises a notification at the opening time. It does not submit Book Now or Join Waitlist. A WebView cannot reliably execute website interactions while the device is locked, and the screenshots do not reveal the portal's authenticated booking API, request format, anti-CSRF requirements, or confirmation response. Do not treat a notification as a successful booking.
+## Features
 
-To implement actual unattended booking safely, inspect the booking flow while signed in and identify the normal request and response for Book Now and Join Waitlist. Use only the same authorized user session and normal site rules; do not guess endpoints or bypass access controls.
+- **Automated Event Booking:** Automatically opens the booking page and performs the Book Now or Join Waitlist action.
+- **Booking Confirmation Detection:** Detects and reports the booking confirmation.
+- **Multiple Booking Schedules:** Maintain a persistent queue of multiple scheduled event bookings.
+- **Exact Alarm Scheduling:** Uses Android exact alarms where permitted, with fallback reminders.
+- **Automatic Re-scheduling:** Restores scheduled bookings after device reboot.
+- **WebView Integration:** Provides access to the official Saveetha event booking portal.
+- **Floating AutoBook Button:** Quick access to AutoBook functionality within the WebView screen.
+- **Waitlist Support:** Supports waitlist booking with a default purpose of `.`.
+- **Persistent Local Storage:** Saves scheduled booking information locally.
 
-## Build
-1. Install Android Studio (current stable) with Android SDK Platform 35.
-2. Open this folder (`SaveethaAutoBook`) in Android Studio.
-3. Allow Gradle sync and install the required Android Gradle Plugin.
-4. Connect an Android phone, enable USB debugging, and run the app.
-5. To build: **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+## How It Works
 
-The APK will appear at `app/build/outputs/apk/debug/app-debug.apk`.
+1. Open Saveetha AutoBook.
+2. Access the official Saveetha event booking portal.
+3. Add an event booking schedule.
+4. Enter the event title, hall, opening date and opening time.
+5. Save the schedule.
+6. At the scheduled time, the application opens the booking page and performs the appropriate booking action.
+7. The application detects the booking confirmation.
+8. Repeat the process for other scheduled events.
 
-## Scheduling format
-- Event title: free text, e.g. `Module Assessment`
-- Hall: venue number, e.g. `1731`
-- Opening date: `YYYY-MM-DD`
-- Opening time: `HH:MM` in 24-hour format
-- Waitlist purpose: defaults to `.`
+## Scheduling Format
 
-Grant notification permission. For exact alarms, enable the app's Alarms & reminders permission in Android settings if the device asks. Battery optimization and vendor-specific background restrictions may still delay reminders.
+| Field | Format | Example |
+|---|---|---|
+| Event title | Free text | Module Assessment |
+| Hall | Venue number | 1731 |
+| Opening date | YYYY-MM-DD | 2026-12-15 |
+| Opening time | HH:MM (24-hour) | 09:00 |
+| Waitlist purpose | Free text | . |
+
+## Requirements
+
+- Android device
+- Android notification permission
+- Internet connection
+- Access to the official Saveetha event booking portal
+- Authorized student account and active login session
+
+For reliable scheduling, grant notification permission and enable the Alarms & reminders permission if requested by Android.
+
+Battery optimization and manufacturer-specific background restrictions may affect scheduled execution.
+
+## Build Instructions
+
+1. Install Android Studio.
+2. Install Android SDK Platform 35.
+3. Open the `SaveethaAutoBook` project in Android Studio.
+4. Allow Gradle synchronization to complete.
+5. Connect an Android device with USB debugging enabled.
+6. Run the application.
+
+### Generate APK
+
+In Android Studio:
+
+`Build → Build Bundle(s) / APK(s) → Build APK(s)`
+
+The generated debug APK will be available at:
+
+`app/build/outputs/apk/debug/app-debug.apk`
+
+## Technology Stack
+
+- Java
+- Android SDK
+- Android WebView
+- Gradle
+- Android AlarmManager
+- Local persistent storage
+
+## Permissions
+
+The application may require:
+
+- Internet access
+- Notifications
+- Exact alarms
+- Boot completed receiver
+- Other permissions required by its implementation
+
+## Responsible Usage
+
+Use the application only with your authorized student account. Follow the Saveetha portal's booking policies and avoid excessive or unauthorized booking requests.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
