@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'in.saveetha.autobook'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'in.saveetha.autobook'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+}
